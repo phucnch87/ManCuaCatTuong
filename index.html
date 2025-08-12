@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CT - Cát Tường | Portfolio</title>
+<style>
+  :root{--gold:#c99a3f;--bg:#ffffff;--muted:#666;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;background:var(--bg);color:#222}
+  header{padding:28px 20px;text-align:center;border-bottom:4px solid var(--gold);position:relative;}
+  .logo-badge{position:absolute;left:20px;top:20px;background:var(--gold);color:#fff;padding:10px 12px;font-weight:700;border-radius:6px;font-size:18px;letter-spacing:1px}
+  header h1{margin:0;font-size:28px;color:var(--gold);}
+  header p{margin:6px 0 0;color:var(--muted)}
+
+  .container{max-width:1100px;margin:28px auto;padding:0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+
+  .card{background:#fff;border:1px solid #f0eae0;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.04);transition:transform .18s ease;}
+  .card:hover{transform:translateY(-6px)}
+  .card .thumb{width:100%;height:200px;object-fit:cover;display:block;cursor:pointer}
+  .card .body{padding:14px}
+  .card h3{margin:0 0 8px;color:var(--gold);font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+
+  /* modal gallery */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);z-index:9999}
+  .modal.open{display:flex}
+  .modal .frame{position:relative;max-width:92%;max-height:92%;display:flex;align-items:center;justify-content:center}
+  .modal img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:34px;color:#fff;background:rgba(0,0,0,0.35);width:54px;height:54px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+  .nav.left{left:18px} .nav.right{right:18px}
+  .close-btn{position:absolute;top:18px;right:22px;color:#fff;background:rgba(0,0,0,0.35);padding:8px 10px;border-radius:8px;cursor:pointer}
+  .caption{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));padding:8px 12px;border-radius:6px;font-size:14px;max-width:90%;text-align:center}
+
+  footer{margin-top:28px;padding:20px;text-align:center;color:var(--muted);border-top:1px solid #f2e9da}
+  @media (max-width:520px){ header h1{font-size:20px} .card .thumb{height:160px} .nav{width:44px;height:44px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-badge">CT</div>
+  <h1>Cát Tường - Màn cửa</h1>
+  <p>Portfolio công trình — Rèm cửa cao cấp cho dự án</p>
+</header>
+
+<main class="container">
+  <section class="grid" id="projects">
+    <!-- Project cards injected by JS -->
+  </section>
+</main>
+
+<!-- Modal / Lightbox -->
+<div class="modal" id="modal">
+  <div class="frame">
+    <div class="nav left" id="prev">&#10094;</div>
+    <img id="modal-img" src="" alt="Xem ảnh lớn" />
+    <div class="nav right" id="next">&#10095;</div>
+    <div class="close-btn" id="close">✕</div>
+    <div class="caption" id="caption"></div>
+  </div>
+</div>
+
+<footer>
+  © CÔNG TY TNHH MÀN CỬA CÁT TƯỜNG — Liên hệ: 0376 242 410 — Email: info@catuongcurtain.com
+</footer>
+
+<script>
+// Data: 5 projects, each with 5 images (Unsplash source queries)
+const projects = [
+  {
+    id: 'p1',
+    title: 'Biệt thự An Phú',
+    desc: 'Rèm nhung kết hợp sheer, tôn lên vẻ ấm cúng và sang trọng cho phòng khách.',
+    images: [
+      'https://images.unsplash.com/photo-1582587011509-5f47b1b8b0c8?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505691723518-36a0d8b80f33?auto=format&fit=crop&w=1600&q=80'
+    ]
+  },
+  {
+    id: 'p2',
+    title: 'Nhà phố Quận 7',
+    desc: 'Rèm vải nhập khẩu cản sáng, tối ưu cho không gian nhiều ánh nắng.',
+    images: [
+      'https://images.unsplash.com/photo-1505691723518-36a0d8b80f33?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1549187774-b4e9b0445b9d?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505692794400-1d5cbf3b3a9b?auto=format&fit=crop&w=1600&q=80'
+    ]
+  },
+  {
+    id: 'p3',
+    title: 'Penthouse Landmark',
+    desc: 'Thiết kế tối giản, gam trung tính, rèm tạo chiều sâu cho không gian.',
+    images: [
+      'https://images.unsplash.com/photo-1556910103-1f8a7f1b4f4a?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505691723518-36a0d8b80f33?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80'
+    ]
+  },
+  {
+    id: 'p4',
+    title: 'Khách sạn Boutique',
+    desc: 'Giải pháp rèm chất lượng cao, dễ bảo trì, phù hợp không gian thương mại.',
+    images: [
+      'https://images.unsplash.com/photo-1499955085172-a104c9463ece?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1576675785004-6c1d0f7a0f5b?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1455849318743-b2233052fcff?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505691723518-36a0d8b80f33?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80'
+    ]
+  },
+  {
+    id: 'p5',
+    title: 'Resort ven biển',
+    desc: 'Rèm sheer nhẹ nhàng, tận dụng ánh sáng tự nhiên và gió biển cho cảm giác thư thái.',
+    images: [
+      'https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505691723518-36a0d8b80f33?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1505692794400-1d5cbf3b3a9b?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1600&q=80'
+    ]
+  }
+];
+
+// Build project cards
+const grid = document.getElementById('projects');
+projects.forEach((p, pi) => {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `
+    <img class="thumb" src="${p.images[0]}" alt="${p.title}" data-project="${pi}" data-index="0">
+    <div class="body">
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// Modal logic
+let currentProject=0, currentIndex=0;
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const captionEl = document.getElementById('caption');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const closeBtn = document.getElementById('close');
+
+document.querySelectorAll('.thumb').forEach(img => {
+  img.addEventListener('click', (e) => {
+    currentProject = Number(e.target.dataset.project);
+    currentIndex = Number(e.target.dataset.index) || 0;
+    openModal();
+  });
+});
+
+function openModal(){
+  const p = projects[currentProject];
+  modalImg.src = p.images[currentIndex];
+  captionEl.textContent = p.title + ' — Hình ' + (currentIndex+1) + ' / ' + p.images.length;
+  modal.classList.add('open');
+}
+
+function closeModal(){ modal.classList.remove('open'); }
+
+prevBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const p = projects[currentProject];
+  currentIndex = (currentIndex - 1 + p.images.length) % p.images.length;
+  openModal();
+});
+nextBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const p = projects[currentProject];
+  currentIndex = (currentIndex + 1) % p.images.length;
+  openModal();
+});
+closeBtn.addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+// Keyboard navigation
+document.addEventListener('keydown', (e)=>{
+  if(!modal.classList.contains('open')) return;
+  if(e.key === 'ArrowLeft') prevBtn.click();
+  if(e.key === 'ArrowRight') nextBtn.click();
+  if(e.key === 'Escape') closeBtn.click();
+});
+</script>
+</body>
+</html>
